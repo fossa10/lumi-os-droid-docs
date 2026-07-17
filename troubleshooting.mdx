@@ -1,0 +1,25 @@
+---
+title: 'Troubleshooting & FAQ'
+description: 'Common issues and what to do about them'
+---
+
+<AccordionGroup>
+  <Accordion title="A chain I expect is missing from the chain menu">
+    Only chains with an RPC filled in under `[rpcs]` in `config.toml` show up. Check that chain's line isn't blank. See [Configuring the Bot](/configuration#rpcs).
+  </Accordion>
+  <Accordion title="My bid or snipe price looks way off">
+    Bid prices (`min_single_bid_price`, `max_single_bid_price`) are in WETH, or the chain's wrapped token. Snipe and Jeet prices are in the chain's native token instead. Double check you're not mixing the two up.
+  </Accordion>
+  <Accordion title="The bot prints a license rejection and exits immediately">
+    The bot shows the exact reason your license server sent, read it first. Common causes:
+    - The key was already activated on a different computer, and locked to it permanently. Open a support ticket in Discord to get it unlocked.
+    - The key expired (keys last 30 days from generation). Re-running `/generate-license-key` refreshes it for another 30 days, but it stays locked to the same machine.
+    - The key was typo'd when pasted into `license_key`.
+  </Accordion>
+  <Accordion title="Snipe floor drift doesn't seem to be doing anything">
+    `snipe_floor_drift` only takes effect if a trait or rarity filter is also set. With no filter, it's automatically disabled and the bot uses your fixed `max_snipe_price` instead.
+  </Accordion>
+  <Accordion title="Ctrl+C behaves differently depending on the mode">
+    This is expected. Offer/Bid automatically cancels its active offer. Jeet Mode asks whether to cancel your listings or let them expire. Bid Dump and Snipe just stop, since they don't leave anything active behind.
+  </Accordion>
+</AccordionGroup>

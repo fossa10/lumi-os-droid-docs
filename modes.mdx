@@ -1,0 +1,42 @@
+---
+title: 'The Four Modes'
+description: 'What each mode does and when to use it'
+---
+
+After picking a chain, pick a mode from the [chain and mode menu](/chain-and-mode-menu). Each mode prints a summary of your settings and asks you to confirm with `Y` before it does anything.
+
+## Offer/Bid
+
+**Use when:** you want to build a position in a collection by bidding, without manually re-bidding every time someone outbids you.
+
+Places a collection offer and keeps adjusting it to stay competitive within the price range you set, until it acquires `bid_quantity` NFTs or you stop it. If you're outbid by more than `max_bid_gap_allowed`, it cancels and re-bids closer to the market instead of chasing forever.
+
+Pressing Ctrl+C while this is running automatically cancels your active offer before returning to the menu.
+
+## Bid Dump
+
+**Use when:** you're holding NFTs and want to sell into strong offers automatically, without watching the collection page all day.
+
+You pick which of your NFTs to sell from a checklist. The bot then watches live collection offers and sells your chosen NFTs into any offer above `min_bid_accept`.
+
+<Frame caption="The NFT checklist shown by Bid Dump and Jeet Mode">
+  <img src="/images/nft_list.png" />
+</Frame>
+
+## Snipe
+
+**Use when:** you want to catch underpriced listings the moment they appear.
+
+Watches new and active listings and automatically buys any that meet your price cap (`max_snipe_price`), and optionally match a trait or rarity filter, until it buys `snipe_quantity` NFTs or you stop it.
+
+## Jeet Mode
+
+**Use when:** you want to sell NFTs fast by always being the cheapest listing.
+
+You pick which of your NFTs to list from a checklist. The bot lists them and keeps re-pricing to stay `undercutting_by` below the live floor, never going below `min_jeet_price`.
+
+Pressing Ctrl+C while this is running asks whether to cancel your active listings or leave them to expire naturally.
+
+<Warning>
+  Bid mode's Ctrl+C behavior (auto-cancel) is different from Jeet Mode's (asks you). Bid Dump and Snipe just stop the loop without touching anything already placed.
+</Warning>

@@ -1,0 +1,43 @@
+---
+title: 'Installation & First Run'
+description: 'Download, run, and configure the bot for the first time'
+---
+
+<Steps>
+  <Step title="Download">
+    Head to `🛠️│nft-tools` channel in Discord and see the pinned message.
+
+    - Windows: `lumi_os_droid.exe`
+    - macOS: `lumi_os_droid`
+
+    <Tip>
+      Put it in its own folder. The bot creates a settings file right next to it, so an empty dedicated folder keeps things tidy.
+    </Tip>
+  </Step>
+  <Step title="Run it once">
+    Double-click the executable. You'll see a banner, then a message saying no `config.toml` was found and a template has been created.
+
+    **This is expected, not an error.** The bot exits on purpose so you can fill in the new settings file.
+  </Step>
+  <Step title="Open the new settings file">
+    A file named `config.toml` now sits next to the executable. Open it in any plain text editor.
+
+    Head to [Configuring the Bot](/configuration) for what to fill in, and [Wallet Setup](/wallet-setup) for how to add your wallet.
+  </Step>
+  <Step title="Run it again">
+    Save the settings file and double-click the executable again. If everything is filled in correctly, you'll land on the chain selection menu.
+  </Step>
+</Steps>
+
+## Reloading settings without restarting
+
+If you edit `config.toml` while the bot is already running, you don't need to close and reopen it. Choose **Reload Config** from the mode menu and your changes take effect immediately.
+
+## Staying up to date
+
+The bot checks its own version against the license server on every launch. If a newer version is required, it updates itself automatically. You'll see a message and the bot will restart on its own.
+
+<Warning>
+  Don't rename, move, or delete the executable while the bot is running, the auto-update process needs to replace that exact file.
+</Warning>
+

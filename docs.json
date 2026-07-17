@@ -1,0 +1,47 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Lumi OS Droid",
+  "theme": "maple",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#4ADE80",
+    "dark": "#15803D"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "favicon": "/images/pulse_anchor_logo.png",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "welcome",
+              "requirements",
+              "getting-license-key",
+              "installation",
+              "wallet-setup",
+              "configuration"
+            ]
+          },
+          {
+            "group": "Using the Bot",
+            "pages": [
+              "chain-and-mode-menu",
+              "modes"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

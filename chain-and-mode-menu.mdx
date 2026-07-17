@@ -1,0 +1,42 @@
+---
+title: 'The Chain & Mode Menu'
+description: 'What you see after launching the bot'
+---
+
+Once your config is filled in and your license key is valid, launching the bot shows two menus in a row.
+
+## Select a chain
+
+```
+Select chain:
+  Ethereum Mainnet
+  Base
+  Arbitrum
+  Apechain
+  HyperEVM
+  Monad
+  Robinhood
+```
+
+Only chains with an RPC filled in under `[rpcs]` show up here. See [Configuring the Bot](/configuration#rpcs).
+
+## Select a mode
+
+```
+Select a mode:
+  Offer/Bid       Automated collection bidding
+  Bid Dump        Automated dump into bids
+  Snipe           Buy listings below a target price
+  Jeet Mode       List NFTs and auto-undercut the floor
+  Reload Config   Reload config.toml from disk
+  Back            Change chain
+  Exit
+```
+
+Navigate with the **up/down arrow keys** and press **Enter** to select. See [The Four Modes](/modes) for what each one does.
+
+- **Reload Config** re-reads `config.toml` without restarting, useful after editing it.
+- **Back** returns you to the chain selection menu.
+- **Exit** quits the program.
+
+If a mode hits an error while running, the bot prints what went wrong and returns you to this menu instead of crashing.

@@ -1,0 +1,40 @@
+---
+title: 'Getting a License Key'
+description: 'How to generate and activate your Lumi OS Droid license'
+---
+
+Lumi OS Droid requires a license key to run. Keys are issued through our Discord server, the same key command used for Lumi Mint Bot.
+
+<Steps>
+  <Step title="Join the Discord server">
+    Join [discord.gg/pulseanchor](https://discord.gg/pulseanchor) if you haven't already.
+  </Step>
+  <Step title="Get the Crew or Partner role">
+    Generating a key requires the **Crew** or **Partner** role in the server.
+
+    - **Crew** represents consistent, active participation and contribution in the community. To keep the role meaningful, inactive Crew members are periodically removed. If you're removed, you can reapply through the application process.
+    - **Partner** is reserved for members from our partner projects.
+  </Step>
+  <Step title="Run the slash command">
+    In the `🤖│bot-commands` channel, type:
+
+    ```
+    /generate-license-key
+    ```
+
+    The bot will reply privately (only you can see it) with your key.
+  </Step>
+  <Step title="Copy it into your config file">
+    Paste the key into the `license_key` field of your settings file. See [Configuring the Bot](/configuration).
+  </Step>
+</Steps>
+
+## Important things to know
+
+<Warning title="One key = one computer, permanently">
+  The first time your key is checked, it locks to that computer for good. If you try to use the same key on a second computer, it will be rejected. If you need to move to a new PC, reinstall your OS, or replace your machine, open a support ticket in Discord.
+</Warning>
+
+<Note title="Keys expire after 30 days">
+  Running `/generate-license-key` again before or after expiry refreshes it for another 30 days, but it stays locked to the same machine.
+</Note>

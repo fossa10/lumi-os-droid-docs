@@ -1,0 +1,25 @@
+---
+title: 'Wallet Setup'
+description: 'How to give the bot access to your wallet'
+---
+
+The bot needs a wallet's **private key** to sign and submit trades on your behalf.
+
+<Warning title="Your private key = full control of your wallet">
+  Anyone who gets your private key can move everything out of that wallet. Never share your settings file with anyone, never paste your private key into Discord/chat, and never commit these files to a public GitHub repo. Consider using a fresh "trading wallet" that only holds what you need for this bot, rather than your main wallet.
+
+  Your private keys never leave your machine. Pulse Anchor will never see them.
+</Warning>
+
+Paste the private key directly into `config.toml`, with or without the `0x` prefix. No keystore file or password needed.
+
+<Tip>
+  To find a wallet's private key in MetaMask: Account details → Show private key. Never do this on a shared or public screen.
+</Tip>
+
+## How many wallets you need depends on the mode
+
+- **Offer/Bid** and **Snipe** each use a single wallet.
+- **Bid Dump** and **Jeet Mode** can use a list of wallets, since you may want to sell or list NFTs held across several wallets at once.
+
+See [Configuring the Bot](/configuration) for exactly where each goes in the settings file.

@@ -1,0 +1,38 @@
+---
+title: 'Welcome to Lumi OS Droid'
+description: 'An automated OpenSea trading assistant for bidding, selling, sniping, and listing'
+---
+
+Lumi OS Droid is a desktop tool that trades NFTs on OpenSea for you, around the clock, based on rules you set.
+
+It runs as a simple menu you navigate with your arrow keys and Enter, no coding required.
+
+Built by [@cmonkey0650](https://x.com/cmonkey0650).
+
+## What it can do
+
+<CardGroup cols={2}>
+  <Card title="Offer/Bid" icon="gavel" href="/modes#offer-bid">
+    Places a collection offer and keeps it competitive within a price range you set.
+  </Card>
+  <Card title="Bid Dump" icon="arrow-down" href="/modes#bid-dump">
+    Watches live offers and automatically sells your chosen NFTs into any offer above your minimum.
+  </Card>
+  <Card title="Snipe" icon="crosshairs" href="/modes#snipe">
+    Watches new listings and automatically buys any that meet your price (and optional trait/rarity) rules.
+  </Card>
+  <Card title="Jeet Mode" icon="tag" href="/modes#jeet-mode">
+    Lists your NFTs and keeps undercutting the floor price until they sell.
+  </Card>
+</CardGroup>
+
+## Why a CLI, not a GUI or web app?
+
+Lumi OS Droid is a command-line tool on purpose, not a limitation we plan to grow out of.
+
+- **Faster to ship new modes.** Adding a new mode to a menu is a small, low-risk change. A GUI would mean redesigning screens every time, slowing down how quickly new features reach you.
+- **Safer than a web app.** Your private keys stay on your own machine and are never sent anywhere. A web app would need your keys stored on a server, and that server becomes a single point of failure.
+
+## Before you start
+
+You'll need a license key, a wallet, and a few minutes to fill in a settings file before the bot is useful to you. Check the [Requirements](/requirements) page for everything you need to get running.

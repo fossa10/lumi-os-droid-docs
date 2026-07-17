@@ -1,0 +1,100 @@
+---
+title: 'Configuring the Bot'
+description: 'What to fill in in config.toml'
+---
+
+All settings live in `config.toml`, created automatically next to the executable on first run (see [Installation & First Run](/installation)). Open it in any plain text editor.
+
+<Tip>
+  Edited the file while the bot is running? You don't need to restart. Choose **Reload Config** from the mode menu.
+</Tip>
+
+<Note title="Quoting rule">
+  Text values need double quotes, for example `slug = "my-collection"`. Numbers and true/false don't, for example `bid_quantity = 5`.
+</Note>
+
+## Authentication
+
+- `license_key`: your Lumi license key. See [Getting a License Key](/getting-license-key).
+- `api_key`: your OpenSea API key.
+
+<Steps>
+  <Step title="Create or log into your OpenSea account">
+    Go to [opensea.io](https://opensea.io) and connect a wallet to sign in.
+  </Step>
+  <Step title="Open the API key request page">
+    Visit [docs.opensea.io/reference/api-keys](https://docs.opensea.io/reference/api-keys) and follow the link to request a key.
+  </Step>
+  <Step title="Fill out the request form">
+    Provide your project details when asked. A short description like "personal trading tool" is fine.
+  </Step>
+  <Step title="Copy your key once issued">
+    Paste it into the `api_key` field.
+  </Step>
+</Steps>
+
+## RPCs
+
+Fill in an RPC URL for every chain you want to trade on: `eth_mainnet`, `base`, `arbitrum`, `apechain`, `hyperevm`, `monad`, `robinhood`. The file ships with public defaults already filled in.
+
+<Warning>
+  Only chains with a filled-in RPC show up in the bot's chain menu. If a chain you expect is missing, check that its RPC line isn't blank.
+</Warning>
+
+## Proxy
+
+- `proxies`: an optional list of proxies, in the format `"login:password@host:port"`. Leave the list empty to skip using a proxy.
+
+## General settings
+
+- `slug`: the OpenSea collection slug, the part of the collection's URL that identifies it.
+- `tx_timeout_in_seconds`: how long to wait for a transaction to confirm before giving up. Defaults to `60`.
+
+## Bid settings
+
+Used by [Offer/Bid mode](/modes#offer-bid).
+
+- `bid_wallet_private_key`: the wallet that signs bids.
+- `min_single_bid_price` / `max_single_bid_price`: your bidding price range, in WETH (or the chain's wrapped token).
+- `increment_per_bid`: how much to outbid a competing offer by.
+- `max_bid_gap_allowed`: if you're leading by more than this, cancel and rebid closer to the market. `0` disables this.
+- `bid_quantity`: how many NFTs to acquire before stopping.
+- `expiry_in_minutes`: how long each offer stays valid. Defaults to `1440` (24 hours).
+- `cooldown_between_bids_in_seconds`: pause between bid checks. Defaults to `15`.
+- `approve_weth_unlimited`: `true` approves WETH spending once for a large amount, `false` approves only what's needed each time.
+- `offer_fetch_delay_in_seconds`: how often to check offers when idle. Defaults to `15`.
+
+<Warning>
+  Bid prices are in WETH (or the chain's wrapped token), not the native token. Snipe and Jeet prices below are in the native token instead, don't mix these up.
+</Warning>
+
+## Bid Dump settings
+
+Used by [Bid Dump mode](/modes#bid-dump).
+
+- `dump_wallet_private_keys`: a list of wallets to sell from.
+- `min_bid_accept`: the minimum offer (in WETH) worth selling into.
+- `accepting_bid_multiplier`: gas multiplier for the sell transaction. Higher is faster but more expensive.
+- `approve_collection_multiplier`: gas multiplier for the one-time approval transaction.
+
+## Snipe settings
+
+Used by [Snipe mode](/modes#snipe).
+
+- `snipe_wallet_private_key`: the wallet that buys. Needs native ETH (or the chain's native token) for price and gas.
+- `max_snipe_price`: your hard price cap per NFT, in the native token.
+- `snipe_quantity`: how many NFTs to buy before stopping.
+- `snipe_gas_multiplier`: gas multiplier for buys.
+- `snipe_trait_value`: optional trait filter. An NFT must match every value given here to qualify. Leave blank to disable.
+- `snipe_min_rarity`: optional max rarity rank. `0` disables this filter.
+- `snipe_floor_drift`: if `true` (and a trait or rarity filter is set), your max price tracks the live floor instead of staying fixed, still capped by `max_snipe_price`.
+
+## Jeet settings
+
+Used by [Jeet Mode](/modes#jeet-mode).
+
+- `jeet_wallet_private_keys`: a list of wallets to list from.
+- `undercutting_by`: how far below the current floor to price your listings, in the native token.
+- `min_jeet_price`: a hard floor, listings never go below this.
+- `jeet_listing_expiry_minutes`: how long each listing stays active. Defaults to `180` (3 hours).
+- `jeet_gas_multiplier`: gas multiplier for the approval transaction.
