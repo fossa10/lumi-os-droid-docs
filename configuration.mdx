@@ -89,6 +89,17 @@ Used by [Snipe mode](/modes#snipe).
 - `snipe_min_rarity`: optional max rarity rank. `0` disables this filter.
 - `snipe_floor_drift`: if `true` (and a trait or rarity filter is set), your max price tracks the live floor instead of staying fixed, still capped by `max_snipe_price`.
 
+## Reveal Snipe settings
+
+Used by [Reveal Snipe mode](/modes#reveal-snipe).
+
+- `reveal_snipe_wallet_private_key`: the wallet that buys. Needs native ETH (or the chain's native token) for price and gas.
+- `max_reveal_snipe_price`: your hard price cap per NFT, in the native token.
+- `reveal_snipe_quantity`: how many NFTs to buy before stopping.
+- `reveal_snipe_gas_multiplier`: gas multiplier for buys. Reveal windows are competitive, a higher multiplier than Snipe (3-5) is worth considering.
+- `reveal_snipe_min_rarity`: required max rarity rank. `0` disables this filter.
+- `alchemy_api_key`: optional. Speeds up reveal detection on Ethereum Mainnet using Alchemy. Leave blank to use the built-in fallback, which works on every chain but is a little slower to detect a reveal.
+
 ## Jeet settings
 
 Used by [Jeet Mode](/modes#jeet-mode).

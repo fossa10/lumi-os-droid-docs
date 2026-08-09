@@ -1,5 +1,5 @@
 ---
-title: 'The Four Modes'
+title: 'The Five Modes'
 description: 'What each mode does and when to use it'
 ---
 
@@ -28,6 +28,25 @@ You pick which of your NFTs to sell from a checklist. The bot then watches live 
 **Use when:** you want to catch underpriced listings the moment they appear.
 
 Watches new and active listings and automatically buys any that meet your price cap (`max_snipe_price`), and optionally match a trait or rarity filter, until it buys `snipe_quantity` NFTs or you stop it.
+
+## Reveal Snipe
+
+**Use when:** you want to catch rare NFTs the moment a collection reveals, before OpenSea has had time to calculate rarity.
+
+Watches a collection for its reveal, then works out rarity itself from the metadata directly instead of waiting on OpenSea. This lets it act within seconds of reveal, including listings that were already live beforehand from sellers who don't yet know what they're holding. Buys anything that matches your rarity threshold (`reveal_snipe_min_rarity`) and price cap (`max_reveal_snipe_price`), until it reaches `reveal_snipe_quantity` or you stop it.
+
+If a listing is rare enough but priced above your cap, the bot won't buy it automatically. Instead it logs the find and, on Windows and Mac, shows a confirmation popup so you can approve the purchase manually.
+
+<Warning>
+  The rarity rank Reveal Snipe shows is a prediction, not the final word. It's calculated from whatever metadata has been sampled so far, and can differ from OpenSea's own ranking once OpenSea finishes indexing. Deviation tends to be bigger for:
+
+  - Small collections, where each NFT has a larger effect on the rarity math
+  - Collections where multiple NFTs share the exact same OpenSea rank (a tie). The bot always shows one unique rank per NFT, so a tie on OpenSea's side can show up as a small difference here
+</Warning>
+
+<Note>
+  Reveal Snipe only sees listings on OpenSea. If an NFT is only listed on another marketplace, the bot won't find or buy it.
+</Note>
 
 ## Jeet Mode
 
