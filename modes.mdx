@@ -38,15 +38,13 @@ Watches a collection for its reveal, then works out rarity itself from the metad
 If a listing is rare enough but priced above your cap, the bot won't buy it automatically. Instead it logs the find and, on Windows and Mac, shows a confirmation popup so you can approve the purchase manually.
 
 <Warning>
-  The rarity rank Reveal Snipe shows is a prediction, not the final word. It's calculated from whatever metadata has been sampled so far, and can differ from OpenSea's own ranking once OpenSea finishes indexing. Deviation tends to be bigger for:
+  The rarity rank Reveal Snipe shows is a prediction and can differ from OpenSea's final ranking:
 
-  - Small collections, where each NFT has a larger effect on the rarity math
-  - Collections where multiple NFTs share the exact same OpenSea rank (a tie). The bot always shows one unique rank per NFT, so a tie on OpenSea's side can show up as a small difference here
+  - **Early ranks are less reliable.** Each buy shows a sample size (e.g. `340/3333 sampled`), lower means less confidence.
+  - **No traits means no rarity.** Some collections don't include trait data, `reveal_snipe_min_rarity` won't match anything there.
+  - **Small collections see bigger deviation.** Each NFT has a larger effect on the overall rarity math.
+  - **OpenSea rank ties show up as small differences.** OpenSea can rank multiple NFTs the same, this bot always assigns unique ranks.
 </Warning>
-
-<Note>
-  Reveal Snipe only sees listings on OpenSea. If an NFT is only listed on another marketplace, the bot won't find or buy it.
-</Note>
 
 ## Jeet Mode
 
